@@ -3,7 +3,7 @@
 ARG OPENRA_VERSION=release-20250330
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG OPENRA_VERSION
-ARG OPENRA_SHA256=
+ARG OPENRA_SHA256=496a3d0b457dd8d5f53807e740e984278167292882e0ec3566d5add2d3fdf05f
 RUN apt-get update && apt-get install -y --no-install-recommends make bzip2 curl ca-certificates && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /src.tar.bz2 "https://github.com/OpenRA/OpenRA/releases/download/${OPENRA_VERSION}/OpenRA-${OPENRA_VERSION}-source.tar.bz2" && \
     sha256sum /src.tar.bz2 && if [ -n "$OPENRA_SHA256" ]; then echo "$OPENRA_SHA256  /src.tar.bz2" | sha256sum -c -; fi && \
