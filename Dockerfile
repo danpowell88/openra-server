@@ -17,6 +17,8 @@ RUN D=$(dirname "$(find /src -maxdepth 2 -name Makefile | head -n1)") && cd "$D"
 FROM mcr.microsoft.com/dotnet/runtime:8.0
 LABEL org.opencontainers.image.title="OpenRA dedicated server" \
       org.opencontainers.image.source="https://github.com/danpowell88/openra-server"
+# The .NET base image can lag behind Debian security updates.
+RUN apt-get update && apt-get -y upgrade && rm -rf /var/lib/apt/lists/*
 COPY --from=build /out /opt/openra
 COPY entrypoint.sh /opt/entrypoint.sh
 RUN chmod 755 /opt/entrypoint.sh && useradd -r -u 10001 -m -d /data -s /usr/sbin/nologin openra
